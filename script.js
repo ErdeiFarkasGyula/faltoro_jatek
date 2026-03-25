@@ -1,5 +1,8 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+const scoreElement = document.getElementById('score');
+
+let score = 0;
 
 let paddle = {
     x: canvas.width / 2 - 50,
@@ -54,6 +57,22 @@ function drawBricks() {
     }
 }
 
+function collisionDetection() {
+    for (let c = 0; c < brickColumnCount; c++) {
+        for (let r = 0; r < brickRowCount; r++) {
+            let b = bricks[c][r];
+            if (b.status == 1) {
+                if (ball.x > b.x && ball.x < b.x + brickWidth && ball.y > b.y && ball.y < b.y + brickHeight) {
+                    ball.dy = -ball.dy;
+                    b.status = 0;
+                    score++;
+                    scoreElement.textContent = 'Pont: ' + score;
+                }
+            }
+        }
+    }
+}
+
 function moveBall() {
     ball.x += ball.dx;
     ball.y += ball.dy;
@@ -68,6 +87,15 @@ function moveBall() {
     if (ball.y + ball.radius > paddle.y && ball.y - ball.radius < paddle.y + paddle.height && ball.x > paddle.x && ball.x < paddle.x + paddle.width) {
         ball.dy = -ball.dy;
     }
+
+    if (ball.y + ball.radius > canvas.height) {
+        ball.x = canvas.width / 2;
+        ball.y = canvas.height - 30;
+        ball.dx = 4;
+        ball.dy = -4;
+    }
+
+    collisionDetection();
 }
 
 function drawBall() {
