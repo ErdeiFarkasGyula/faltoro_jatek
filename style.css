@@ -1,0 +1,28 @@
+canvas{
+    height: 70%;
+    width: 100%;
+    background-color: rgb(0, 0, 0);
+}
+p{
+    margin-left: 10px;
+    text-align: center;
+    color: tomato;
+}
+blocks{
+
+    background-color: tomato;
+}
+player{
+    background-color: white;
+}
+ball{
+    background-color: white;
+    border-radius: 50%;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(18, 18, 18);
+}
