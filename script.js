@@ -17,6 +17,18 @@ let ball = {
     dy: -4
 };
 
+function moveBall() {
+    ball.x += ball.dx;
+    ball.y += ball.dy;
+
+    if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) {
+        ball.dx = -ball.dx;
+    }
+    if (ball.y - ball.radius < 0) {
+        ball.dy = -ball.dy;
+    }
+}
+
 function drawBall() {
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
@@ -46,6 +58,7 @@ function keyUpHandler(e) {
         leftPressed = false;
     }
 }
+
 function movePaddle() {
     if (rightPressed && paddle.x < canvas.width - paddle.width) {
         paddle.x += paddle.speed;
@@ -64,6 +77,7 @@ function drawPaddle() {
 
 function gameLoop() {
     movePaddle();
+    moveBall();
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
