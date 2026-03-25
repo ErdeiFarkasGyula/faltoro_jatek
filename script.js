@@ -5,8 +5,39 @@ let paddle = {
     x: canvas.width / 2 - 50,
     y: canvas.height - 20,
     width: 100,
-    height: 10
+    height: 10,
+    speed: 7
 };
+
+let rightPressed = false;
+let leftPressed = false;
+
+document.addEventListener('keydown', keyDownHandler, false);
+document.addEventListener('keyup', keyUpHandler, false);
+
+function keyDownHandler(e) {
+    if (e.key == 'Right' || e.key == 'ArrowRight') {
+        rightPressed = true;
+    } else if (e.key == 'Left' || e.key == 'ArrowLeft') {
+        leftPressed = true;
+    }
+}
+
+function keyUpHandler(e) {
+    if (e.key == 'Right' || e.key == 'ArrowRight') {
+        rightPressed = false;
+    } else if (e.key == 'Left' || e.key == 'ArrowLeft') {
+        leftPressed = false;
+    }
+}
+
+function movePaddle() {
+    if (rightPressed && paddle.x < canvas.width - paddle.width) {
+        paddle.x += paddle.speed;
+    } else if (leftPressed && paddle.x > 0) {
+        paddle.x -= paddle.speed;
+    }
+}
 
 function drawPaddle() {
     ctx.beginPath();
@@ -17,6 +48,8 @@ function drawPaddle() {
 }
 
 function gameLoop() {
+    movePaddle();
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     drawPaddle();
