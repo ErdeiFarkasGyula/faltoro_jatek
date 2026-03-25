@@ -17,6 +17,43 @@ let ball = {
     dy: -4
 };
 
+let bricks = [];
+const brickRowCount = 5;
+const brickColumnCount = 10;
+const brickWidth = 70;
+const brickHeight = 20;
+const brickPadding = 10;
+const brickOffsetTop = 30;
+const brickOffsetLeft = 35;
+
+function initBricks() {
+    bricks = [];
+    for (let c = 0; c < brickColumnCount; c++) {
+        bricks[c] = [];
+        for (let r = 0; r < brickRowCount; r++) {
+            bricks[c][r] = { x: 0, y: 0, status: 1 };
+        }
+    }
+}
+
+function drawBricks() {
+    for (let c = 0; c < brickColumnCount; c++) {
+        for (let r = 0; r < brickRowCount; r++) {
+            if (bricks[c][r].status == 1) {
+                let brickX = (c * (brickWidth + brickPadding)) + brickOffsetLeft;
+                let brickY = (r * (brickHeight + brickPadding)) + brickOffsetTop;
+                bricks[c][r].x = brickX;
+                bricks[c][r].y = brickY;
+                ctx.beginPath();
+                ctx.rect(brickX, brickY, brickWidth, brickHeight);
+                ctx.fillStyle = "#0095DD";
+                ctx.fill();
+                ctx.closePath();
+            }
+        }
+    }
+}
+
 function moveBall() {
     ball.x += ball.dx;
     ball.y += ball.dy;
@@ -25,6 +62,10 @@ function moveBall() {
         ball.dx = -ball.dx;
     }
     if (ball.y - ball.radius < 0) {
+        ball.dy = -ball.dy;
+    }
+
+    if (ball.y + ball.radius > paddle.y && ball.y - ball.radius < paddle.y + paddle.height && ball.x > paddle.x && ball.x < paddle.x + paddle.width) {
         ball.dy = -ball.dy;
     }
 }
@@ -81,10 +122,12 @@ function gameLoop() {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    drawBricks();
     drawPaddle();
     drawBall();
 
     requestAnimationFrame(gameLoop);
 }
 
+initBricks();
 gameLoop();
